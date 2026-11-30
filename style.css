@@ -354,7 +354,9 @@ button.button:disabled, button.button[aria-disabled="true"] { opacity: 0.6; curs
 
 /* The deletion page's Google sign-in (T-25). */
 .web-delete { margin: 0 0 1.25rem; }
-.google-button { min-height: 44px; margin: 0 0 0.5rem; }
+/* Google's frame is a light document; a frame whose colour scheme differs from its element's gets
+   an opaque white backdrop in Chrome, which drew a square behind the pill in dark mode. */
+.google-button { min-height: 44px; margin: 0 0 0.5rem; color-scheme: light; }
 .web-delete-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .note { color: var(--muted); font-size: 0.95rem; }
 /* Focused by the script to move the reader there, never by Tab: no ring. */
