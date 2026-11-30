@@ -77,8 +77,9 @@
         instead, as described below.</p>
       </div>
       <div id="step-confirm" class="box" hidden>
-        <p><strong>Delete the Merge Battles account linked to <span id="who">this Google
-        account</span>?</strong> This cannot be undone.</p>
+        <p id="confirm-title" class="focus-target" tabindex="-1"><strong>Delete the Merge Battles
+        account linked to <span id="who">this Google account</span>?</strong> This cannot be
+        undone.</p>
         <p>The account is closed straight away: nobody can sign in to it again. Within
         <strong>30 days</strong> we delete its progress, wallet, match history and sign-in data, as
         listed under <a href="#what">What is deleted</a>. Anything bought in the game is lost with
@@ -88,7 +89,17 @@
           <button type="button" class="button plain" id="cancel-delete">Cancel</button>
         </p>
       </div>
-      <div id="web-result" class="web-result" role="status" aria-live="polite" tabindex="-1"></div>
+      <dialog id="confirm-dialog" class="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+        <h2 id="dialog-title">Delete your account?</h2>
+        <p id="dialog-desc">This cannot be undone. Everything listed under What is deleted is
+        removed within 30 days.</p>
+        <p class="web-delete-actions">
+          <button type="button" class="button" id="dialog-confirm">Yes, delete my account</button>
+          <button type="button" class="button plain" id="dialog-cancel" autofocus>Cancel</button>
+        </p>
+        <p class="note" id="dialog-status" role="status"></p>
+      </dialog>
+      <div id="web-result" class="web-result focus-target" role="status" aria-live="polite" tabindex="-1"></div>
     </div>
 
     <h3 id="in-game">In the game</h3>

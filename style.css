@@ -43,6 +43,9 @@
      Deletion page (T-25)
      plain button edge #4a4f66 on bg #fffaf2 (light)  7.77, #b9c0d6 on #0e1530 (dark) 9.90
      error edge  #e3222a on sunken #fff1dc (light)    4.17, on surface #16213f (dark) 3.42 (UI part, 3:1)
+     dialog: text on surface 17.97 (light) / 14.76 (dark); note #4a4f66 on #ffffff 8.07, #b9c0d6
+     on #16213f 8.75; plain button edge the same; orange fill on #16213f 6.90; focus ring navy on
+     #ffffff 17.97, yellow on #16213f 11.95
 
    Orange is never used for text on the light background (2.21:1); there it is a fill with navy
    text on it, and the button carries a #b4400c edge (5.49:1) so its shape reads at 3:1 too. */
@@ -271,7 +274,7 @@ a:hover { text-decoration-thickness: 2px; }
 .button.ghost:hover { background: rgb(253 246 233 / 0.1); }
 .button.ghost:active { transform: none; }
 button.button { font: inherit; font-weight: 750; cursor: pointer; }
-button.button:disabled { opacity: 0.6; cursor: default; }
+button.button:disabled, button.button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
 /* A secondary button on the page background: text colour, muted edge. */
 .button.plain { background: transparent; color: var(--text); border-color: var(--muted); box-shadow: none; }
 .button.plain:hover { background: var(--sunken); }
@@ -354,7 +357,20 @@ button.button:disabled { opacity: 0.6; cursor: default; }
 .google-button { min-height: 44px; margin: 0 0 0.5rem; }
 .web-delete-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .note { color: var(--muted); font-size: 0.95rem; }
-.web-result:focus { outline: none; }
+/* Focused by the script to move the reader there, never by Tab: no ring. */
+.focus-target:focus { outline: none; }
+/* The "Are you sure?" modal: a native <dialog> opened with showModal(). */
+.dialog {
+  width: min(28rem, calc(100vw - 32px)); max-width: none; padding: 24px; margin: auto;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-top: 5px solid var(--red); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.dialog::backdrop { background: rgb(14 21 48 / 0.6); }
+.page .dialog h2 { margin: 0 0 0.6rem; padding: 0; border: 0; }
+.dialog .web-delete-actions { margin-bottom: 0; }
+.dialog .note { margin: 0.75rem 0 0; }
+.dialog .note:empty { display: none; }
 
 .table-scroll { overflow-x: auto; margin: 0 0 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); }
 table { border-collapse: collapse; width: 100%; font-size: 0.97rem; }

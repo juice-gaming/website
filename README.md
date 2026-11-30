@@ -165,7 +165,11 @@ with a line height of 1.6 and a measure of about 70 characters.
 or more), 44 px touch targets in the navigation, one `h1` per page, landmarks, and `alt` text on
 the hero logo only (the header logo sits next to the words *Juice Gaming*, so it is `alt=""`). The
 only motion is the hero glass floating 8 px, and only under `prefers-reduced-motion:
-no-preference`.
+no-preference`. On `delete-account/`, focus moves to the question after sign-in, never to the
+destructive button (owner, 2026-11-30); "Delete my account" opens a native `<dialog>`
+(`showModal()`, Cancel focused first, Esc = Cancel), which alone sends the request; the result
+goes to a `role="status"` region that takes focus. Google's button is Google's iframe: it is
+rendered with `shape: 'pill'` and `locale: 'en'` and never restyled.
 
 **Weight.** The home page is about 60 KB: 2 KB of HTML and 4 KB of CSS gzipped, the 5 KB header
 logo, and a 48 KB WebP hero logo (the 232 KB PNG only where WebP is unsupported). No request

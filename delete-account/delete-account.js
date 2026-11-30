@@ -14,10 +14,16 @@
   var confirmStep = document.getElementById('step-confirm');
   var buttonHost = document.getElementById('google-button');
   var who = document.getElementById('who');
+  var confirmTitle = document.getElementById('confirm-title');
   var confirmButton = document.getElementById('confirm-delete');
   var cancelButton = document.getElementById('cancel-delete');
+  var dialog = document.getElementById('confirm-dialog');
+  var dialogConfirm = document.getElementById('dialog-confirm');
+  var dialogCancel = document.getElementById('dialog-cancel');
+  var dialogStatus = document.getElementById('dialog-status');
   var result = document.getElementById('web-result');
   var idToken = null;
+  var sending = false;
 
   var IN_GAME = ' You can also delete in the game, as described below.';
   var MESSAGES = {
@@ -65,7 +71,8 @@
     who.textContent = maskedEmail(idToken) || 'this Google account';
     say('');
     show('confirm');
-    confirmButton.focus();
+    // Focus the question, not the destructive button.
+    confirmTitle.focus();
   }
 
   function reset() {
@@ -73,11 +80,35 @@
     show('signin');
   }
 
-  function submit() {
+  // aria-disabled rather than disabled, so focus stays inside the modal while the request runs.
+  function setSending(on) {
+    sending = on;
+    dialogConfirm.setAttribute('aria-disabled', String(on));
+    dialogCancel.setAttribute('aria-disabled', String(on));
+    dialogStatus.textContent = on ? 'Sending your request…' : '';
+  }
+
+  function openDialog() {
     if (!idToken) return reset();
-    confirmButton.disabled = true;
-    cancelButton.disabled = true;
-    say('Sending your request…');
+    setSending(false);
+    dialog.showModal();
+    dialogCancel.focus();
+  }
+
+  function cancelDialog() {
+    if (sending) return;
+    dialog.close();
+    confirmButton.focus();
+  }
+
+  function submit() {
+    if (sending) return;
+    if (!idToken) {
+      dialog.close();
+
+      return reset();
+    }
+    setSending(true);
 
     fetch(API, {
       method: 'POST',
@@ -90,8 +121,8 @@
     }, function () {
       return 0;
     }).then(function (status) {
-      confirmButton.disabled = false;
-      cancelButton.disabled = false;
+      setSending(false);
+      dialog.close();
       idToken = null;
 
       if (status === 202) {
@@ -123,7 +154,7 @@
         ux_mode: 'popup',
         itp_support: true
       });
-      google.accounts.id.renderButton(buttonHost, { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'left' });
+      google.accounts.id.renderButton(buttonHost, { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'left', locale: 'en' });
     } catch (e) {
       say(MESSAGES.unavailable, 'error');
 
@@ -138,10 +169,17 @@
     }, 8000);
   }
 
-  confirmButton.addEventListener('click', submit);
+  confirmButton.addEventListener('click', openDialog);
   cancelButton.addEventListener('click', function () {
     reset();
-    say('Nothing was deleted.');
+    say('Nothing was deleted.', 'ok', true);
+  });
+  dialogConfirm.addEventListener('click', submit);
+  dialogCancel.addEventListener('click', cancelDialog);
+  // Esc: the same as Cancel, and ignored while the request runs.
+  dialog.addEventListener('cancel', function (event) {
+    event.preventDefault();
+    cancelDialog();
   });
 
   var script = document.createElement('script');
