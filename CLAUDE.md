@@ -8,8 +8,19 @@ the manual: files, editing, DNS, and "How this site is built and why".
 
 ## Rules
 - **The privacy policy describes this site too.** It says the site has no cookies, analytics,
-  trackers or scripts and loads nothing from other sites. Do not add JavaScript, web fonts,
-  embeds, images from a CDN or any third-party request.
+  trackers or scripts and loads nothing from other sites — **except `delete-account/`**, which the
+  policy names as loading Google's sign-in script (T-25, owner 2026-11-30). Do not add JavaScript,
+  web fonts, embeds, images from a CDN or any third-party request anywhere else.
+- **Web deletion (T-25):** `delete-account/delete-account.js` renders the Google Identity Services
+  button (the **Web** OAuth client `659187668136-cfait4c2v7egkfli7png5ffg2edmfpa8`, whose authorised
+  JavaScript origins include `https://juice-gaming.com`), shows a confirm step (masked email from
+  the token, decoded on the device; what is deleted; 30 days), then posts
+  `{ provider: 'google', idToken }` to `https://merge-battles-staging.juice-gaming.com/api/v1/auth/account/deleteByIdentity`
+  (staging is the only hosted backend; move `API` and the CSP's `connect-src` together when
+  production exists). Every verified token answers `202 { status: 'received' }`, so the result text
+  covers both "closed" and "no account linked". A missing button, a 401, 404, 429 or no answer each
+  get their own message. The ID token is never stored. No One Tap prompt, so Google sets no cookie
+  on `juice-gaming.com`.
 - **The policy is written for the game as planned** (owner instruction, 2026-11-25): Google
   sign-in, in-app purchases through Google Play Billing, in-app deletion under Settings → Delete
   account, an app-generated device ID, and automatic deletion of guest accounts after 12 months
@@ -21,8 +32,8 @@ the manual: files, editing, DNS, and "How this site is built and why".
   2026-11-25). Add a purpose to the form only together with the policy text for it.
 - **Account deletion answers (owner, 2026-11-25, `juice/TASKS.md` T-68):** linked accounts never
   expire; **no deletion on an email alone** — an email gets a reply pointing to Settings → Delete
-  account in the game (reinstall + "Continue with Google" if the game is gone), and web deletion
-  with Sign in with Google comes later; purchase records up to 7 years, anonymised; a banned
+  account in the game (reinstall + "Continue with Google" if the game is gone), or Sign in with
+  Google on `delete-account/` (T-25); guests delete in the game only; purchase records up to 7 years, anonymised; a banned
   Google-linked account leaves a one-way hash of its Google ID and the ban reason for 2 years;
   deletion cannot be undone. Both pages state these; change both together.
 - **Values the owner has to confirm** are the retention periods: server logs 30 days, security

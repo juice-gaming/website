@@ -1,7 +1,8 @@
 /* Juice Gaming — the whole site's styling.
 
    No web fonts, no images from elsewhere, no scripts: the privacy policy says this site loads
-   nothing from anyone else, so keep it that way.
+   nothing from anyone else, so keep it that way. The one exception the policy names is
+   delete-account/, which loads Google's sign-in script (T-25).
 
    PALETTE. Every colour below was sampled from the logo (img/logo-512.png's full-size source)
    with Pillow, then the text colours were nudged darker or lighter only as far as WCAG 2.2 AA
@@ -38,6 +39,10 @@
      button    #0e1530 on hover   #ffa03c             8.85
      orange    #ff8e12 on navy    #0e1530             7.81
      focus     #fedc8a ring on navy #0e1530          13.54
+
+     Deletion page (T-25)
+     plain button edge #4a4f66 on bg #fffaf2 (light)  7.77, #b9c0d6 on #0e1530 (dark) 9.90
+     error edge  #e3222a on sunken #fff1dc (light)    4.17, on surface #16213f (dark) 3.42 (UI part, 3:1)
 
    Orange is never used for text on the light background (2.21:1); there it is a fill with navy
    text on it, and the button carries a #b4400c edge (5.49:1) so its shape reads at 3:1 too. */
@@ -265,6 +270,12 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .button.ghost:hover { background: rgb(253 246 233 / 0.1); }
 .button.ghost:active { transform: none; }
+button.button { font: inherit; font-weight: 750; cursor: pointer; }
+button.button:disabled { opacity: 0.6; cursor: default; }
+/* A secondary button on the page background: text colour, muted edge. */
+.button.plain { background: transparent; color: var(--text); border-color: var(--muted); box-shadow: none; }
+.button.plain:hover { background: var(--sunken); }
+.button.plain:active { transform: none; }
 
 /* ---------- Home page sections ---------- */
 
@@ -335,6 +346,15 @@ a:hover { text-decoration-thickness: 2px; }
   margin: 0 0 1.25rem;
 }
 .box > :last-child { margin-bottom: 0; }
+.box.error { border-left-color: var(--red); }
+[hidden] { display: none !important; }
+
+/* The deletion page's Google sign-in (T-25). */
+.web-delete { margin: 0 0 1.25rem; }
+.google-button { min-height: 44px; margin: 0 0 0.5rem; }
+.web-delete-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.note { color: var(--muted); font-size: 0.95rem; }
+.web-result:focus { outline: none; }
 
 .table-scroll { overflow-x: auto; margin: 0 0 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); }
 table { border-collapse: collapse; width: 100%; font-size: 0.97rem; }

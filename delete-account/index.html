@@ -17,6 +17,7 @@
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="The Juice Gaming logo: a glass of orange juice with a striped straw">
 <meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; connect-src https://merge-battles-staging.juice-gaming.com https://accounts.google.com/gsi/; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../img/favicon-32.png">
@@ -64,6 +65,33 @@
     it depends on whether you play as a guest or signed in with Google.</p>
 
     <h2 id="google">If you signed in with Google</h2>
+    <h3 id="web">On this page, without the game</h3>
+    <p>Sign in with the Google account you use in Merge Battles. You confirm on the next step;
+    nothing is deleted until you do.</p>
+    <div class="web-delete" id="web-delete">
+      <noscript><p class="box">Deleting on this page needs JavaScript. You can delete in the game
+      instead, as described below.</p></noscript>
+      <div id="step-signin">
+        <div id="google-button" class="google-button"></div>
+        <p class="note" id="signin-note">If the Google button does not appear, delete in the game
+        instead, as described below.</p>
+      </div>
+      <div id="step-confirm" class="box" hidden>
+        <p><strong>Delete the Merge Battles account linked to <span id="who">this Google
+        account</span>?</strong> This cannot be undone.</p>
+        <p>The account is closed straight away: nobody can sign in to it again. Within
+        <strong>30 days</strong> we delete its progress, wallet, match history and sign-in data, as
+        listed under <a href="#what">What is deleted</a>. Anything bought in the game is lost with
+        it.</p>
+        <p class="web-delete-actions">
+          <button type="button" class="button" id="confirm-delete">Delete my account</button>
+          <button type="button" class="button plain" id="cancel-delete">Cancel</button>
+        </p>
+      </div>
+      <div id="web-result" class="web-result" role="status" aria-live="polite" tabindex="-1"></div>
+    </div>
+
+    <h3 id="in-game">In the game</h3>
     <ol>
       <li>Open Merge Battles. If you no longer have it, install it again and choose
       <strong>Continue with Google</strong> with the same Google account. Your account comes
@@ -72,16 +100,17 @@
       <li>Confirm. Your account is closed straight away.</li>
     </ol>
     <div class="box">
-      <p>Deleting your account on this page with <strong>Sign in with Google</strong>, without the
-      game, is coming. Until it is available you can also email
-      <a href="mailto:info@juice-gaming.com?subject=Delete%20my%20Merge%20Battles%20account">info@juice-gaming.com</a>
-      with the subject "Delete my Merge Battles account". We reply with the steps above.</p>
+      <p><strong>Email is not a way to delete an account.</strong> If you email
+      <a href="mailto:info@juice-gaming.com?subject=Delete%20my%20Merge%20Battles%20account">info@juice-gaming.com</a>,
+      we reply with the steps on this page: sign in with Google above, or delete in the game. If you
+      play as a guest, the only way is in the game.</p>
     </div>
     <p><strong>Why we do not delete on an email alone:</strong> a Player ID is not secret, so an
-    email quoting one does not prove the account is yours. Confirming in the game does, so nobody
-    else can delete your account.</p>
+    email quoting one does not prove the account is yours. Signing in with Google, or confirming in
+    the game, does, so nobody else can delete your account.</p>
 
     <h2 id="guest">If you play as a guest</h2>
+    <p>A guest account is not linked to Google, so it cannot be deleted on this page.</p>
     <ol>
       <li>Open Merge Battles.</li>
       <li>Go to <strong>Settings → Delete account</strong>. This screen also shows your Player
@@ -142,7 +171,8 @@
     <div>
       <p class="slogan">Just a gaming company that cares about juice.</p>
       <p>Merge Battles is made by Juice Gaming.</p>
-      <p class="small">This website uses no cookies, no trackers and no scripts.</p>
+      <p class="small">This page loads Google's sign-in script, and only this page. The website
+      uses no cookies and no trackers.</p>
       <p class="small">© 2026 Dor Tal, trading as Juice Gaming</p>
     </div>
     <nav aria-label="Legal">
@@ -161,5 +191,6 @@
     </div>
   </div>
 </footer>
+<script src="delete-account.js"></script>
 </body>
 </html>

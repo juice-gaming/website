@@ -29,7 +29,10 @@ Rules, because the privacy policy makes promises about this site:
 
 - **No JavaScript, no cookies, no analytics, no external fonts, images or scripts.** The policy's
   "This website" section says the site loads nothing from anyone else. Adding any of these makes
-  it false.
+  it false. **One named exception (T-25, owner 2026-11-30):** `delete-account/` loads Google's
+  sign-in script (`https://accounts.google.com/gsi/client`) and its own
+  `delete-account/delete-account.js`, under a `Content-Security-Policy` meta tag that admits only
+  those, Google's sign-in frame and style, and the staging API. The policy names that page.
 - **Links between pages are relative** (`privacy/`, `../delete-account/`) so the site works both
   at `https://juice-gaming.com/` and at a project path such as `/website/`. `404.html` is the one
   exception: Pages serves it at any depth, so its links are root-absolute (`/privacy/`).
@@ -113,8 +116,8 @@ public site.
   is the workspace's other hosting pattern, and it can send security headers (CSP, HSTS,
   framing) that Pages cannot. It also needs an AWS account, keys and Terraform state. Juice
   Gaming has none of those, and a static site with no scripts and no forms gets little from those
-  headers. Revisit if the site grows a sign-in page (the planned web account deletion with
-  "Sign in with Google"). That page will need JavaScript, a backend call and a CSP.
+  headers. The web account deletion (T-25) did add a sign-in page; its CSP is a `<meta>` tag,
+  which covers scripts, frames and connections (not `frame-ancestors`, which needs a header).
 
 ## 🎨 Design
 
