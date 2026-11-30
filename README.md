@@ -32,7 +32,9 @@ Rules, because the privacy policy makes promises about this site:
   it false. **One named exception (T-25, owner 2026-11-30):** `delete-account/` loads Google's
   sign-in script (`https://accounts.google.com/gsi/client`) and its own
   `delete-account/delete-account.js`, under a `Content-Security-Policy` meta tag that admits only
-  those, Google's sign-in frame and style, and the staging API. The policy names that page.
+  those, Google's sign-in frame and style (Google's script injects an inline `<style>`, so
+  `style-src` carries `'unsafe-inline'`; scripts never do), and the staging API. The policy
+  names that page.
 - **Links between pages are relative** (`privacy/`, `../delete-account/`) so the site works both
   at `https://juice-gaming.com/` and at a project path such as `/website/`. `404.html` is the one
   exception: Pages serves it at any depth, so its links are root-absolute (`/privacy/`).
