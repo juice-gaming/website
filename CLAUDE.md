@@ -15,8 +15,8 @@ the manual: files, editing, DNS, and "How this site is built and why".
   button (the **Web** OAuth client `659187668136-cfait4c2v7egkfli7png5ffg2edmfpa8`, whose authorised
   JavaScript origins include `https://juice-gaming.com`), shows a confirm step (masked email from
   the token, decoded on the device; what is deleted; 30 days), then posts
-  `{ provider: 'google', idToken }` to `https://merge-battles-staging.juice-gaming.com/api/v1/auth/account/deleteByIdentity`
-  (staging is the only hosted backend; move `API` and the CSP's `connect-src` together when
+  `{ provider: 'google', idToken }` to `https://merge-battles.juice-gaming.com/api/v1/auth/account/deleteByIdentity`
+  (production is the backend since 2026-12-02 and sleeps until the global launch; move `API` and the CSP's `connect-src` together when
   production exists). Every verified token answers `202 { status: 'received' }`, so the result text
   covers both "closed" and "no account linked". A missing button, a 401, 404, 429 or no answer each
   get their own message. The ID token is never stored. No One Tap prompt, so Google sets no cookie

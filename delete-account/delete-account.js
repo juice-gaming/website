@@ -6,8 +6,9 @@
   // The Web OAuth client of the Merge Battles Google Cloud project; its authorised JavaScript
   // origins must include https://juice-gaming.com.
   var CLIENT_ID = '659187668136-cfait4c2v7egkfli7png5ffg2edmfpa8.apps.googleusercontent.com';
-  // The hosted backend. Staging is the only one until production exists.
-  var API = 'https://merge-battles-staging.juice-gaming.com/api/v1/auth/account/deleteByIdentity';
+  // The hosted backend: production (2026-12-02). It sleeps until the global launch, so before then a
+  // request can fail to connect and the page shows its error with the in-game way.
+  var API = 'https://merge-battles.juice-gaming.com/api/v1/auth/account/deleteByIdentity';
   var GSI = 'https://accounts.google.com/gsi/client';
 
   var signin = document.getElementById('step-signin');
