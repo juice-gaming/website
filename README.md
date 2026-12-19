@@ -95,7 +95,7 @@ Surveyed on 2026-11-25 across `/home/dortal/development`:
 
 | Front-end | Stack | Hosting |
 |---|---|---|
-| `juice/merge-battles-admin` | Next.js 15, Tailwind 3, `@juice-gaming/design-tokens` + `ui` | Docker image, inside the boundary only |
+| `juice/pirate-pals-admin` | Next.js 15, Tailwind 3, `@juice-gaming/design-tokens` + `ui` | Docker image, inside the boundary only |
 | `realestate-app/frontend`, `frontend-v2` (ListHive) | Next.js 16, Tailwind 4 | Runs on the host; not hosted publicly |
 | `expenses-app/expenses-web` | Vite 8, React 19, Tailwind 4 | Static `dist/` on S3 behind CloudFront, Terraform in `expenses-infra`, personal AWS account |
 | `juice/mocks` | Plain HTML, no build, served with `python3 -m http.server` | Local only |
