@@ -1,9 +1,9 @@
-// Delete the Merge Battles account linked to a Google account (T-25): Google sign-in, a confirm
+// Delete the Pirate Pals: Sea of Merge account linked to a Google account (T-25): Google sign-in, a confirm
 // step, then POST /api/v1/auth/account/deleteByIdentity. The ID token stays in memory only.
 'use strict';
 
 (function () {
-  // The Web OAuth client of the Merge Battles Google Cloud project; its authorised JavaScript
+  // The Web OAuth client of the Pirate Pals: Sea of Merge Google Cloud project; its authorised JavaScript
   // origins must include https://juice-gaming.com.
   var CLIENT_ID = '659187668136-cfait4c2v7egkfli7png5ffg2edmfpa8.apps.googleusercontent.com';
   // The hosted backend: production (2026-12-02). It sleeps until the global launch, so before then a
@@ -128,7 +128,7 @@
 
       if (status === 202) {
         show(null);
-        say('Your request is received. If a Merge Battles account is linked to this Google account, ' +
+        say('Your request is received. If a Pirate Pals: Sea of Merge account is linked to this Google account, ' +
           'it is now closed and its data will be deleted within 30 days. If none is linked (for example ' +
           'if you play as a guest), nothing was changed: a guest account is deleted in the game, under ' +
           'Settings → Delete account.', 'ok', true);
