@@ -127,18 +127,14 @@ Redesigned 2026-11-26 (owner: "a welcome page and a navigation; the whole websit
 same colour palette as the logo"). The slogan is **"Just a gaming company that cares about
 juice."**, kept in the owner's words.
 
-**Layout.** Every page has the same navy header (logo, *Juice Gaming*, and the navigation), and
+**Layout.** Every page has the same navy header (logo and *Juice Gaming*), and
 the same navy footer (slogan, *Legal*: Privacy policy and Delete account, the contact email, and
 "no cookies, no trackers and no scripts"). The home page is a hero (slogan as the `h1`, the logo,
-two buttons) followed by three sections the navigation links to. `privacy/`, `delete-account/` and
+two buttons) followed by three sections. `privacy/`, `delete-account/` and
 `404.html` put their `h1` in a cream band and their text in a 44rem column; their wording is
 unchanged, and checking that is a diff of the text inside `<main>` before and after.
 
-**Navigation without JavaScript.** Four links (Home, Games, About, Contact), always visible, which
-wrap under the logo on a phone; they fit on one line at 320 px. There is no hamburger, for two
-reasons: hidden navigation is found roughly half as often as visible navigation (NN/g), and the
-script-free hamburgers (`<details>`, the checkbox hack) are not accessible without script either
-(Cloud Four, Adrian Roselli). If the site grows past about five top-level pages, revisit this.
+**No top navigation** (owner, 2026-12-19: Home, Games, About and Contact removed from the header).
 Privacy and Delete account live in the footer, where people look for legal pages. The header is
 not sticky, so it never covers a focused element (WCAG 2.2, 2.4.11 Focus Not Obscured).
 

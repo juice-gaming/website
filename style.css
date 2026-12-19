@@ -142,13 +142,9 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .skip:focus { top: 12px; outline-color: var(--navy); }
 
-/* ---------- Header and navigation ----------
-   Navy in both schemes, like the logo's outline. Wide screens: the four links are always
-   visible. Narrow screens (owner, 2026-11-26): a "Menu" button — a native <details>/<summary>,
-   so it needs no JavaScript (the site loads none), works with the keyboard (Enter/Space) and
-   announces expanded/collapsed. Icon only (owner: the hamburger is understood); its accessible
-   name "Menu" is in a visually hidden span. The two navs never show together, so
-   assistive technology always finds exactly one "Main" navigation. */
+/* ---------- Header ----------
+   Navy in both schemes, like the logo's outline. Logo and name only: no top navigation
+   (owner, 2026-12-19); the legal pages are linked from the footer. */
 
 .site-header { background: var(--navy); color: var(--cream); }
 .site-header .wrap {
@@ -163,48 +159,6 @@ a:hover { text-decoration-thickness: 2px; }
 .brand img { width: 40px; height: 40px; }
 .brand:focus-visible, .site-header a:focus-visible, .site-footer a:focus-visible,
 .hero a:focus-visible { outline-color: var(--yellow); }
-
-.site-nav ul { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 0 -10px; padding: 0; list-style: none; }
-.site-nav li { margin: 0; }
-.site-nav a {
-  display: block; padding: 10px; /* 44px tall target */
-  color: var(--cream); text-decoration: none; font-weight: 600; font-size: 0.98rem;
-  border-bottom: 3px solid transparent;
-}
-.site-nav a:hover { color: var(--yellow); }
-.site-nav a[aria-current="page"] { border-bottom-color: var(--orange); }
-
-.nav-menu { display: none; }
-.nav-menu > summary {
-  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
-  border: 2px solid rgb(253 246 233 / 0.35); border-radius: 12px; cursor: pointer;
-  color: var(--cream); font-weight: 700; list-style: none; user-select: none;
-}
-.nav-menu > summary::-webkit-details-marker { display: none; }
-.nav-menu > summary:hover { border-color: var(--yellow); color: var(--yellow); }
-.nav-menu > summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-.nav-menu[open] > summary { background: rgb(253 246 233 / 0.1); border-color: var(--orange); }
-.nav-menu-list ul { list-style: none; margin: 0; padding: 6px 0 2px; }
-.nav-menu-list li { margin: 0; border-top: 1px solid rgb(253 246 233 / 0.12); }
-.nav-menu-list a {
-  display: block; padding: 13px 4px; color: var(--cream); text-decoration: none;
-  font-weight: 650; font-size: 1.05rem;
-}
-.nav-menu-list a:hover { color: var(--yellow); }
-.nav-menu-list a[aria-current="page"] { color: var(--yellow); }
-.nav-menu-list a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-
-.site-header { position: relative; }
-.nav-menu-list {
-  position: absolute; left: 0; right: 0; top: 100%; z-index: 20;
-  background: var(--navy); padding: 0 16px 12px;
-  border-bottom: 3px solid var(--orange); box-shadow: 0 12px 24px rgb(0 0 0 / 0.35);
-}
-
-@media (max-width: 640px) {
-  .site-nav { display: none; }
-  .nav-menu { display: block; }
-}
 
 /* ---------- Hero (home page) ---------- */
 
