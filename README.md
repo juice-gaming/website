@@ -1,11 +1,11 @@
 # website
 
-The public website for **Pirate Pals: Sea of Merge** by Juice Gaming, at <https://juice-gaming.com>.
+The public website for **Pirate Pals: Sea Of Merge** by Juice Gaming, at <https://juice-gaming.com>.
 Plain static HTML and one CSS file, served by GitHub Pages from the root of `main`.
 
 | URL | File | What |
 |---|---|---|
-| `/` | `index.html` | Welcome page: hero with the logo and the slogan, **Our games** (`#games`, Pirate Pals: Sea of Merge), **About us** (`#about`), **Contact** (`#contact`) |
+| `/` | `index.html` | Welcome page: hero with the logo and the slogan, **Our games** (`#games`, Pirate Pals: Sea Of Merge), **About us** (`#about`), **Contact** (`#contact`) |
 | `/privacy/` | `privacy/index.html` | Privacy policy (the Play Console privacy policy URL) |
 | `/delete-account/` | `delete-account/index.html` | Account deletion (the Play Console Data safety deletion URL) |
 | `/accessibility/` | `accessibility/index.html` | Accessibility statement (הצהרת נגישות), Hebrew and English |
@@ -42,7 +42,7 @@ Rules, because the privacy policy makes promises about this site:
   `privacy/index.html`. Keep `privacy/` and `delete-account/` consistent: retention periods and
   the deletion steps appear on both.
 - The deletion page must keep naming the app and developer exactly as on the Play listing:
-  **Pirate Pals: Sea of Merge**, developer **Juice Gaming**. Google Play checks this.
+  **Pirate Pals: Sea Of Merge**, developer **Juice Gaming**. Google Play checks this.
 
 ## 🌐 DNS (GoDaddy)
 

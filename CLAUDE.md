@@ -1,7 +1,7 @@
 # website
 
 ## Role
-The public website for Pirate Pals: Sea of Merge, `juice-gaming/website`, served by GitHub Pages from the
+The public website for Pirate Pals: Sea Of Merge, `juice-gaming/website`, served by GitHub Pages from the
 root of `main` at `https://juice-gaming.com`. It exists for Google Play: `/privacy/` is the
 privacy policy URL and `/delete-account/` is the Data safety account deletion URL. `README.md` is
 the manual: files, editing, DNS, and "How this site is built and why".
@@ -42,7 +42,7 @@ the manual: files, editing, DNS, and "How this site is built and why".
   `delete-account/`, so change both.
 - The controller is **Dor Tal, trading as Juice Gaming**, contact `info@juice-gaming.com`. No
   postal address is published. Do not invent one.
-- `delete-account/` must name the app and developer as on the Play listing: **Pirate Pals: Sea of Merge**,
+- `delete-account/` must name the app and developer as on the Play listing: **Pirate Pals: Sea Of Merge**,
   **Juice Gaming** (the Play developer name since 2026-11-25).
 - Relative links everywhere except `404.html` (root-absolute, because Pages serves it at any depth).
 - **Do not delete `CNAME`.** Pages drops the custom domain without it.
