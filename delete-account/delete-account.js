@@ -5,10 +5,10 @@
 (function () {
   // The Web OAuth client of the Pirate Pals: Sea Of Merge Google Cloud project; its authorised JavaScript
   // origins must include https://juice-gaming.com.
-  var CLIENT_ID = '659187668136-cfait4c2v7egkfli7png5ffg2edmfpa8.apps.googleusercontent.com';
+  var CLIENT_ID = '715207228126-75i437gn3echsllunkq1p1t1993j0um5.apps.googleusercontent.com';
   // The hosted backend: production (2026-12-02). It sleeps until the global launch, so before then a
   // request can fail to connect and the page shows its error with the in-game way.
-  var API = 'https://merge-battles.juice-gaming.com/api/v1/auth/account/deleteByIdentity';
+  var API = 'https://pirate-pals.juice-gaming.com/api/v1/auth/account/deleteByIdentity';
   var GSI = 'https://accounts.google.com/gsi/client';
 
   var signin = document.getElementById('step-signin');
