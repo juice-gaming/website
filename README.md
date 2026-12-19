@@ -1,11 +1,11 @@
 # website
 
-The public website for **Merge Battles** by Juice Gaming, at <https://juice-gaming.com>.
+The public website for **Pirate Pals: Sea Of Merge** by Juice Gaming, at <https://juice-gaming.com>.
 Plain static HTML and one CSS file, served by GitHub Pages from the root of `main`.
 
 | URL | File | What |
 |---|---|---|
-| `/` | `index.html` | Welcome page: hero with the logo and the slogan, **Our games** (`#games`, Merge Battles), **About us** (`#about`), **Contact** (`#contact`) |
+| `/` | `index.html` | Welcome page: hero with the logo and the slogan, **Our games** (`#games`, Pirate Pals: Sea Of Merge), **About us** (`#about`), **Contact** (`#contact`) |
 | `/privacy/` | `privacy/index.html` | Privacy policy (the Play Console privacy policy URL) |
 | `/delete-account/` | `delete-account/index.html` | Account deletion (the Play Console Data safety deletion URL) |
 | `/accessibility/` | `accessibility/index.html` | Accessibility statement (הצהרת נגישות), Hebrew and English |
@@ -42,7 +42,7 @@ Rules, because the privacy policy makes promises about this site:
   `privacy/index.html`. Keep `privacy/` and `delete-account/` consistent: retention periods and
   the deletion steps appear on both.
 - The deletion page must keep naming the app and developer exactly as on the Play listing:
-  **Merge Battles**, developer **Juice Gaming**. Google Play checks this.
+  **Pirate Pals: Sea Of Merge**, developer **Juice Gaming**. Google Play checks this.
 
 ## 🌐 DNS (GoDaddy)
 
@@ -109,7 +109,7 @@ public site.
 - **Palette from the logo, not from `@juice-gaming/design-tokens`.** The site used to copy the
   tokens' `console` theme (the admin's slate and blue). Since 2026-11-26 every colour is sampled
   from the logo (see *Design* below); the `console` theme is the admin's look, not the brand's.
-  When the tokens grow a `merge-battles` theme (owner decision D5), it should start from these
+  When the tokens grow a `pirate-pals` theme (owner decision D5; design-tokens 3.0.0 has it), it should start from these
   values, and this file should then take its values from it.
 - **No CI.** The fleet's reusable workflows (`juice-gaming/.github`) are for Node repos with a
   `package.json`; this repo has none, so the weekly dependency sweep skips it by its own rule.
