@@ -12,10 +12,10 @@ the manual: files, editing, DNS, and "How this site is built and why".
   policy names as loading Google's sign-in script (T-25, owner 2026-11-30). Do not add JavaScript,
   web fonts, embeds, images from a CDN or any third-party request anywhere else.
 - **Web deletion (T-25):** `delete-account/delete-account.js` renders the Google Identity Services
-  button (the **Web** OAuth client `659187668136-cfait4c2v7egkfli7png5ffg2edmfpa8`, whose authorised
+  button (the **Web** OAuth client `715207228126-75i437gn3echsllunkq1p1t1993j0um5`, whose authorised
   JavaScript origins include `https://juice-gaming.com`), shows a confirm step (masked email from
   the token, decoded on the device; what is deleted; 30 days), then posts
-  `{ provider: 'google', idToken }` to `https://merge-battles.juice-gaming.com/api/v1/auth/account/deleteByIdentity`
+  `{ provider: 'google', idToken }` to `https://pirate-pals.juice-gaming.com/api/v1/auth/account/deleteByIdentity`
   (production is the backend since 2026-12-02 and sleeps until the global launch; move `API` and the CSP's `connect-src` together when
   production exists). Every verified token answers `202 { status: 'received' }`, so the result text
   covers both "closed" and "no account linked". A missing button, a 401, 404, 429 or no answer each
